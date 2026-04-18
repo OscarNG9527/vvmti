@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivid Melody | 你的专属乐手测试</title>
+    <!-- Tailwind CSS 样式（CDN无需安装） -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 自定义配色 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7c3aed', // 紫调（ACG风格）
+                        secondary: '#ec4899',
+                        light: '#fdf4ff',
+                    },
+                    fontFamily: {
+                        sans: ['PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow { box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.1); }
+            .btn-hover { transition: all 0.3s ease; }
+            .btn-hover:hover { transform: translateY(-2px); }
+            .selected { background-color: #7c3aed; color: white; }
+        }
+    </style>
+</head>
+<body class="bg-light min-h-screen">
+    <!-- 页面头部 -->
+    <header class="bg-gradient-to-r from-primary to-secondary text-white py-8 px-4 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold mb-2">Vivid Melody</h1>
+        <p class="text-lg opacity-90">珠海ACG乐队 · 测试你的专属本命乐手</p>
+    </header>
+
+    <!-- 测试区域 -->
+    <main class="max-w-3xl mx-auto p-5 md:p-8">
+        <!-- 测试说明 -->
+        <div class="mb-8 text-center">
+            <p class="text-gray-700 text-lg">根据你的性格偏好，我们会匹配最适合你的Vivid Melody成员 🎸</p>
+        </div>
+
+        <!-- 测试题目 -->
+        <div id="quiz" class="bg-white rounded-2xl p-6 md:p-8 card-shadow">
+            <div id="questions" class="space-y-6">
+                <!-- 题目1 -->
+                <div class="question">
+                    <p class="font-semibold text-gray-800 text-lg mb-3">1. 你更喜欢舞台上哪种风格？</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options">
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="dao">爆发力控场，全场焦点</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="yu">温柔治愈，和声清新</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="hao">技术硬核，吉他solo炸裂</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="gai">全能百搭，氛围担当</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="yin">梦幻旋律，氛围感拉满</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="cu">热血节奏，稳如泰山</button>
+                    </div>
+                </div>
+
+                <!-- 题目2 -->
+                <div class="question">
+                    <p class="font-semibold text-gray-800 text-lg mb-3">2. 你的性格更偏向？</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options">
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="dao">外向开朗，元气满满</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="yu">内敛温柔，文艺细腻</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="hao">沉稳专注，低调大神</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="gai">随和有趣，十项全能</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="yin">优雅独特，脑洞天马行空</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="cu">直爽阳光，可靠踏实</button>
+                    </div>
+                </div>
+
+                <!-- 题目3 -->
+                <div class="question">
+                    <p class="font-semibold text-gray-800 text-lg mb-3">3. 看演出时，你最关注哪位乐手？</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options">
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="dao">主唱（声音感染力）</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="yu">吉他&和声（温柔旋律）</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="hao">主音吉他（技术炫技）</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="gai">贝斯（全能辅助）</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="yin">键盘（梦幻编曲）</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="cu">鼓手（节奏核心）</button>
+                    </div>
+                </div>
+
+                <!-- 题目4 -->
+                <div class="question">
+                    <p class="font-semibold text-gray-800 text-lg mb-3">4. 你喜欢的音乐氛围是？</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options">
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="dao">热血燃炸，全场大合唱</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="yu">治愈温柔，安静治愈</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="hao">专业硬核，技巧拉满</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="gai">轻松欢乐，氛围超棒</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="yin">次元梦幻，沉浸感十足</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="cu">强劲节奏，身体跟着摇摆</button>
+                    </div>
+                </div>
+
+                <!-- 题目5 -->
+                <div class="question">
+                    <p class="font-semibold text-gray-800 text-lg mb-3">5. 你最欣赏的特质是？</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options">
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="dao">舞台表现力</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="yu">温柔亲和力</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="hao">专业技术力</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="gai">全能创造力</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="yin">细腻氛围感</button>
+                        <button class="quiz-btn p-3 border border-primary rounded-lg text-primary btn-hover" data-score="cu">稳定可靠性</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 生成结果按钮 -->
+            <button id="resultBtn" class="mt-8 w-full py-3 bg-primary text-white rounded-lg font-bold text-lg btn-hover">
+                生成我的专属乐手 🎉
+            </button>
+        </div>
+
+        <!-- 结果展示区（默认隐藏） -->
+        <div id="result" class="hidden mt-8 bg-white rounded-2xl p-6 md:p-8 card-shadow text-center">
+            <h2 class="text-2xl font-bold text-primary mb-4">你的本命乐手是：</h2>
+            <div id="memberCard" class="space-y-3">
+                <!-- 结果会动态渲染在这里 -->
+            </div>
+            <button id="restartBtn" class="mt-6 py-2 px-6 border-2 border-primary text-primary rounded-lg btn-hover">
+                重新测试
+            </button>
+        </div>
+
+        <!-- 乐队成员一览 -->
+        <div class="mt-12">
+            <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Vivid Melody 全员介绍</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 bg-white rounded-xl card-shadow"><p class="font-bold">🎤 刀刀 | 主唱</p><p>性格：元气开朗，舞台控场王 | 风格：爆发力拉满，声线抓耳</p></div>
+                <div class="p-4 bg-white rounded-xl card-shadow"><p class="font-bold">🎸 小渝 | 吉他&主唱</p><p>性格：温柔治愈，内敛文艺 | 风格：清新和声，双声部旋律</p></div>
+                <div class="p-4 bg-white rounded-xl card-shadow"><p class="font-bold">🎸 浩然(六六) | 主音吉他</p><p>性格：沉稳专注，技术大神 | 风格：硬核solo，专业拉满</p></div>
+                <div class="p-4 bg-white rounded-xl card-shadow"><p class="font-bold">🎶 唔该 | 贝斯手</p><p>性格：随和全能，暖心有趣 | 风格：稳扎辅助，氛围担当</p></div>
+                <div class="p-4 bg-white rounded-xl card-shadow"><p class="font-bold">⌨️ 艾因(A.I.N.) | 键盘手</p><p>性格：梦幻细腻，优雅独特 | 风格：次元氛围，梦幻编曲</p></div>
+                <div class="p-4 bg-white rounded-xl card-shadow"><p class="font-bold">🥁 Cu | 鼓手</p><p>性格：阳光直爽，可靠超稳 | 风格：节奏核心，热血燃炸</p></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="text-center py-6 text-gray-500 text-sm">
+        <p>珠海 Vivid Melody ACG乐队 | 专属乐手测试</p>
+        <p class="mt-1">Made with ❤️ for GitHub Pages</p>
+    </footer>
+
+    <!-- 修复后的测试逻辑 JS -->
+    <script>
+        // 初始化分数
+        let score = {
+            dao: 0, yu: 0, hao: 0, gai: 0, yin: 0, cu: 0
+        };
+
+        // 成员数据
+        const members = {
+            dao: { name: "刀刀", instrument: "主唱", avatar: "🎤", character: "元气开朗、舞台控场王", style: "爆发力拉满，全场焦点，感染力超强" },
+            yu: { name: "小渝", instrument: "吉他&主唱", avatar: "🎸", character: "温柔治愈、内敛文艺", style: "清新和声，温柔旋律，治愈系舞台" },
+            hao: { name: "浩然(六六)", instrument: "主音吉他", avatar: "🎸", character: "沉稳专注、低调技术大神", style: "硬核solo，技巧高超，专业硬核" },
+            gai: { name: "唔该", instrument: "贝斯手", avatar: "🎶", character: "随和有趣、十项全能", style: "稳扎辅助，全能百搭，舞台氛围组" },
+            yin: { name: "艾因(A.I.N.)", instrument: "键盘手", avatar: "⌨️", character: "梦幻细腻、优雅独特", style: "次元氛围拉满，梦幻编曲，氛围感达人" },
+            cu: { name: "Cu", instrument: "鼓手", avatar: "🥁", character: "阳光直爽、可靠超稳", style: "节奏核心，热血燃炸，切尔西球迷超稳鼓手" }
+        };
+
+        // 绑定答题按钮（修复核心逻辑）
+        const btns = document.querySelectorAll('.quiz-btn');
+        btns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 获取当前问题的所有选项（只影响当前问题）
+                const currentOptions = this.closest('.options').querySelectorAll('.quiz-btn');
+                
+                // 清除当前问题所有选项的选中状态
+                currentOptions.forEach(option => {
+                    option.classList.remove('selected', 'bg-primary', 'text-white');
+                    option.classList.add('text-primary');
+                });
+                
+                // 高亮当前选中的选项
+                this.classList.add('selected', 'bg-primary', 'text-white');
+                this.classList.remove('text-primary');
+                
+                // 获取当前选项的分数key
+                const key = this.dataset.score;
+                
+                // 重置当前问题的分数（避免重复累加）
+                const questionIndex = Array.from(this.closest('.question').parentNode.children).indexOf(this.closest('.question'));
+                const resetScore = () => {
+                    for (let member in score) {
+                        if (currentOptions[0].dataset.score !== undefined) {
+                            // 只重置当前问题相关的分数（每个问题6个选项对应6个成员）
+                            score[member] = Math.max(0, score[member] - (questionIndex === 0 ? 1 : 0));
+                        }
+                    }
+                };
+                resetScore();
+                
+                // 为当前选择加分
+                score[key]++;
+            });
+        });
+
+        // 生成结果
+        document.getElementById('resultBtn').addEventListener('click', function() {
+            // 找到最高分
+            let maxScore = -1;
+            let bestMember = '';
+            for (let key in score) {
+                if (score[key] > maxScore) {
+                    maxScore = score[key];
+                    bestMember = key;
+                }
+            }
+            // 渲染结果
+            const member = members[bestMember];
+            document.getElementById('memberCard').innerHTML = `
+                <div class="text-6xl mb-2">${member.avatar}</div>
+                <h3 class="text-xl font-bold">${member.name} | ${member.instrument}</h3>
+                <p class="text-gray-600">性格：${member.character}</p>
+                <p class="text-gray-600">演出风格：${member.style}</p>
+                <p class="mt-3 text-primary font-semibold">你们的契合度超高！✨</p>
+            `;
+            // 显示结果，隐藏测试
+            document.getElementById('quiz').classList.add('hidden');
+            document.getElementById('result').classList.remove('hidden');
+        });
+
+        // 重新测试
+        document.getElementById('restartBtn').addEventListener('click', function() {
+            // 重置分数
+            score = { dao: 0, yu: 0, hao: 0, gai: 0, yin: 0, cu: 0 };
+            // 重置所有按钮样式
+            btns.forEach(b => {
+                b.classList.remove('selected', 'bg-primary', 'text-white');
+                b.classList.add('text-primary');
+            });
+            // 切换显示
+            document.getElementById('result').classList.add('hidden');
+            document.getElementById('quiz').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
